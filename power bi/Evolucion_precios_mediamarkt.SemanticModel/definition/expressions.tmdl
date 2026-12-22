@@ -1,0 +1,76 @@
+/// URL pública raw del CSV histórico generado por el scraper.
+expression pRutaHistorico = "https://raw.githubusercontent.com/alejandrohincapie1/scraping-mediamarkt/main/datos/historico_precios.csv" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: b8c17271-d887-43a7-a28b-c95ee93a561b
+	queryGroup: Parámetros
+
+	annotation PBI_ResultType = Text
+
+/// Lee el CSV sin aplicar reglas de negocio ni cambiar los valores de origen.
+expression src_HistoricoCSV =
+		let
+			// Se conserva la codificación UTF-8 y se respetan comas dentro de campos entrecomillados.
+			Origen = Csv.Document(
+				Web.Contents(pRutaHistorico),
+				[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]
+			)
+		in
+			Origen
+	lineageTag: 21add966-e4d5-445c-9736-f45f6ce63f3f
+	queryGroup: '01 - Origen'
+
+/// Normaliza encabezados y tipos, y descarta filas sin las claves mínimas del histórico.
+expression stg_HistoricoPrecios =
+		let
+			// La consulta de origen es compartida para evitar repetir la lectura del archivo.
+			Origen = src_HistoricoCSV,
+			EncabezadosPromovidos = Table.PromoteHeaders(Origen, [PromoteAllScalars=true]),
+			ColumnasEsperadas = {
+				"fecha", "id_producto", "nombre", "marca", "almacenamiento",
+				"precio", "precio_original", "descuento_pct", "moneda",
+				"valoracion", "num_valoraciones", "url"
+			},
+			// Si el scraper cambia el esquema, este paso falla de forma visible para facilitar el diagnóstico.
+			ColumnasSeleccionadas = Table.SelectColumns(EncabezadosPromovidos, ColumnasEsperadas),
+			TiposAsignados = Table.TransformColumnTypes(
+				ColumnasSeleccionadas,
+				{
+					{"fecha", type date},
+					{"id_producto", type text},
+					{"nombre", type text},
+					{"marca", type text},
+					{"almacenamiento", type text},
+					{"precio", type number},
+					{"precio_original", type number},
+					{"descuento_pct", type number},
+					{"moneda", type text},
+					{"valoracion", type number},
+					{"num_valoraciones", Int64.Type},
+					{"url", type text}
+				},
+				"en-US"
+			),
+			// Una observación necesita fecha e identificador; otros valores pueden estar vacíos.
+			FilasValidas = Table.SelectRows(
+				TiposAsignados,
+				each [fecha] <> null and [id_producto] <> null and Text.Trim([id_producto]) <> ""
+			)
+		in
+			FilasValidas
+	lineageTag: e5dd38c2-5e54-4304-b138-b7dd74f48be9
+	queryGroup: '02 - Preparación'
+
+/// Devuelve solo combinaciones fecha-producto repetidas; el resultado esperado está vacío.
+expression ctl_DuplicadosFechaProducto =
+		let
+			Origen = stg_HistoricoPrecios,
+			RecuentoPorClave = Table.Group(
+				Origen,
+				{"fecha", "id_producto"},
+				{{"RecuentoFilas", each Table.RowCount(_), Int64.Type}}
+			),
+			ClavesDuplicadas = Table.SelectRows(RecuentoPorClave, each [RecuentoFilas] > 1)
+		in
+			ClavesDuplicadas
+	lineageTag: 4827bc01-fc9e-403d-bfc3-fcfa18e0ba74
+	queryGroup: '99 - Control'
+

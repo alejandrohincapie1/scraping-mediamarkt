@@ -1,0 +1,8 @@
+relationship Rel_FactPrecios_DimFecha
+	fromColumn: FactPrecios.Fecha
+	toColumn: DimFecha.Fecha
+
+relationship Rel_FactPrecios_DimProducto
+	fromColumn: FactPrecios.IdProducto
+	toColumn: DimProducto.IdProducto
+

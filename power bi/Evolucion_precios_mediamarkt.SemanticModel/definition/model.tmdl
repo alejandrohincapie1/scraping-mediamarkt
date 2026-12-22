@@ -1,0 +1,45 @@
+model Model
+	culture: es-ES
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: es-ES
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+queryGroup Parámetros
+
+	annotation PBI_QueryGroupOrder = 0
+
+queryGroup '01 - Origen'
+
+	annotation PBI_QueryGroupOrder = 1
+
+queryGroup '02 - Preparación'
+
+	annotation PBI_QueryGroupOrder = 2
+
+queryGroup '03 - Modelo - Dimensiones'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup '03 - Modelo - Hechos'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup '99 - Control'
+
+	annotation PBI_QueryGroupOrder = 5
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_ProTooling = ["DevMode"]
+
+annotation PBI_QueryOrder = ["DimFecha","DimProducto","FactPrecios","pRutaHistorico","src_HistoricoCSV","stg_HistoricoPrecios","ctl_DuplicadosFechaProducto"]
+
+ref table DimFecha
+ref table DimProducto
+ref table FactPrecios
+
+ref cultureInfo es-ES
+

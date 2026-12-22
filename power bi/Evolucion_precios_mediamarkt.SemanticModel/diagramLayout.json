@@ -1,0 +1,61 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1112.9547095115031,
+            "y": 0
+          },
+          "nodeIndex": "DimFecha",
+          "nodeLineageTag": "f7a3cdef-f315-4f28-8b9b-1eb8a4d80578",
+          "size": {
+            "height": 333.92242756525053,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 95.822933308011073,
+            "y": 44.242832159458985
+          },
+          "nodeIndex": "DimProducto",
+          "nodeLineageTag": "2c37a67e-0bc6-4596-8e2c-9e8a3cfc9e58",
+          "size": {
+            "height": 253.72343905077156,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 610.54219549781487,
+            "y": 0
+          },
+          "nodeIndex": "FactPrecios",
+          "nodeLineageTag": "c18b60a5-48b6-4d13-a887-9c4fe4c675e5",
+          "size": {
+            "height": 357.62394479353213,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas las tablas",
+      "zoomValue": 63.287087723234038,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas las tablas",
+  "defaultDiagram": "Todas las tablas"
+}

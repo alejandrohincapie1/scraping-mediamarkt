@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Evolucion_precios_mediamarkt"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ef9e42b7-4edf-47dd-8eb2-b737323f5f3f"
+  }
+}

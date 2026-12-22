@@ -1,0 +1,59 @@
+/// Catálogo de productos con los atributos de la captura más reciente de cada identificador.
+table DimProducto
+	lineageTag: 2c37a67e-0bc6-4596-8e2c-9e8a3cfc9e58
+
+	column IdProducto
+		dataType: string
+		isKey
+		lineageTag: 5abd384f-b42a-4086-b903-e465dde6ca97
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+	column Nombre
+		dataType: string
+		lineageTag: 7b4038da-dee3-4444-9607-ff8b83b6f52a
+		summarizeBy: none
+		sourceColumn: Nombre
+
+	column Marca
+		dataType: string
+		lineageTag: c3eee304-3492-45b6-b412-42633b5030c7
+		summarizeBy: none
+		sourceColumn: Marca
+
+	column Almacenamiento
+		dataType: string
+		lineageTag: 42b6b5ee-82e8-4fd7-a044-5a276766cbb0
+		summarizeBy: none
+		sourceColumn: Almacenamiento
+
+	column Url
+		dataType: string
+		lineageTag: a88f43de-f6fc-4842-8412-9dac1401f1a0
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Url
+
+	partition DimProducto = m
+		mode: import
+		queryGroup: '03 - Modelo - Dimensiones'
+		source =
+				let
+					Origen = stg_HistoricoPrecios,
+					// Cada producto conserva nombre, marca, capacidad y URL de su observación más reciente.
+					AgrupadoPorProducto = Table.Group(
+						Origen,
+						{"id_producto"},
+						{{"ProductoActual", each Table.First(Table.Sort(_, {{"fecha", Order.Descending}})), type record}}
+					),
+					AtributosExpandidos = Table.ExpandRecordColumn(
+						AgrupadoPorProducto,
+						"ProductoActual",
+						{"nombre", "marca", "almacenamiento", "url"},
+						{"Nombre", "Marca", "Almacenamiento", "Url"}
+					),
+					IdRenombrado = Table.RenameColumns(AtributosExpandidos, {{"id_producto", "IdProducto"}}),
+					ColumnasFinales = Table.SelectColumns(IdRenombrado, {"IdProducto", "Nombre", "Marca", "Almacenamiento", "Url"})
+				in
+					ColumnasFinales
+

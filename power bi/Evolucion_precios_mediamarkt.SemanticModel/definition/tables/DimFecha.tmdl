@@ -1,0 +1,100 @@
+/// Calendario continuo desde la primera hasta la última fecha observada en el histórico.
+table DimFecha
+	lineageTag: f7a3cdef-f315-4f28-8b9b-1eb8a4d80578
+
+	column Fecha
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 9e3a108b-0523-4dab-8a33-5cdc1ea9c3bb
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Anio
+		dataType: int64
+		lineageTag: e43d2f60-518e-4a16-b440-c9a0ac12f0bb
+		summarizeBy: none
+		sourceColumn: Anio
+
+	column Trimestre
+		dataType: string
+		lineageTag: 66ee5c2f-5177-419a-9657-f15f953f05fd
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column MesNumero
+		dataType: int64
+		isHidden
+		lineageTag: e005d1aa-30d8-4a87-9979-276637f3af91
+		summarizeBy: none
+		sourceColumn: MesNumero
+
+	column Mes
+		dataType: string
+		lineageTag: 763c74f8-5c55-47c8-8c38-c3f4aa035d88
+		summarizeBy: none
+		sourceColumn: Mes
+		sortByColumn: MesNumero
+
+	column AnioMesOrden
+		dataType: int64
+		isHidden
+		lineageTag: 7ae1fe91-b0fc-4927-a0e6-e076d3e78e01
+		summarizeBy: none
+		sourceColumn: AnioMesOrden
+
+	column AnioMes
+		dataType: string
+		lineageTag: 5b0fbda8-4ffd-4d4e-911b-97273e293f8a
+		summarizeBy: none
+		sourceColumn: AnioMes
+		sortByColumn: AnioMesOrden
+
+	column DiaSemanaNumero
+		dataType: int64
+		isHidden
+		lineageTag: eac0f235-4455-47b5-95a6-d35b748aa1ac
+		summarizeBy: none
+		sourceColumn: DiaSemanaNumero
+
+	column DiaSemana
+		dataType: string
+		lineageTag: 1239bff0-c613-49e0-8f8b-4b1cfcab58d7
+		summarizeBy: none
+		sourceColumn: DiaSemana
+		sortByColumn: DiaSemanaNumero
+
+	partition DimFecha = m
+		mode: import
+		queryGroup: '03 - Modelo - Dimensiones'
+		source =
+				let
+					// El calendario se deriva de las fechas válidas de la staging.
+					Origen = stg_HistoricoPrecios,
+					HayFechas = not Table.IsEmpty(Origen),
+					Resultado =
+						if not HayFechas then
+							error "No se puede generar DimFecha: el histórico no contiene fechas válidas."
+						else
+							let
+								FechaInicial = List.Min(Origen[fecha]),
+								FechaFinal = List.Max(Origen[fecha]),
+								CantidadDias = Duration.Days(FechaFinal - FechaInicial) + 1,
+								ListaFechas = List.Dates(FechaInicial, CantidadDias, #duration(1, 0, 0, 0)),
+								TablaFechas = Table.FromList(ListaFechas, Splitter.SplitByNothing(), {"Fecha"}),
+								TipoFecha = Table.TransformColumnTypes(TablaFechas, {{"Fecha", type date}}),
+								AnioAgregado = Table.AddColumn(TipoFecha, "Anio", each Date.Year([Fecha]), Int64.Type),
+								TrimestreAgregado = Table.AddColumn(AnioAgregado, "Trimestre", each "T" & Text.From(Date.QuarterOfYear([Fecha])), type text),
+								MesNumeroAgregado = Table.AddColumn(TrimestreAgregado, "MesNumero", each Date.Month([Fecha]), Int64.Type),
+								MesAgregado = Table.AddColumn(MesNumeroAgregado, "Mes", each Date.MonthName([Fecha], "es-ES"), type text),
+								AnioMesOrdenAgregado = Table.AddColumn(MesAgregado, "AnioMesOrden", each Date.Year([Fecha]) * 100 + Date.Month([Fecha]), Int64.Type),
+								AnioMesAgregado = Table.AddColumn(AnioMesOrdenAgregado, "AnioMes", each Date.ToText([Fecha], "yyyy-MM", "es-ES"), type text),
+								DiaSemanaNumeroAgregado = Table.AddColumn(AnioMesAgregado, "DiaSemanaNumero", each Date.DayOfWeek([Fecha], Day.Monday) + 1, Int64.Type),
+								DiaSemanaAgregado = Table.AddColumn(DiaSemanaNumeroAgregado, "DiaSemana", each Date.DayOfWeekName([Fecha], "es-ES"), type text)
+							in
+							DiaSemanaAgregado
+				in
+					Resultado
+

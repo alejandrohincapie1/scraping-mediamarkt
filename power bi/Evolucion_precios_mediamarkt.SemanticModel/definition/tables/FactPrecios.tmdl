@@ -1,0 +1,93 @@
+/// Histórico de precios; el grano esperado es una fila por producto y fecha de captura.
+table FactPrecios
+	lineageTag: c18b60a5-48b6-4d13-a887-9c4fe4c675e5
+
+	column Fecha
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 6694c083-de21-4286-8894-195fa9c9fe61
+		summarizeBy: none
+		sourceColumn: Fecha
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column IdProducto
+		dataType: string
+		lineageTag: 4cc53c9b-65dd-4129-959c-620e33a7ddf0
+		summarizeBy: none
+		sourceColumn: IdProducto
+
+	column Precio
+		dataType: double
+		lineageTag: 556a7922-bc50-4fbf-8bf9-64e91cf53eea
+		summarizeBy: none
+		sourceColumn: Precio
+
+	column PrecioOriginal
+		dataType: double
+		lineageTag: 060cd2b9-3a17-474f-b5f4-be1e0d10e748
+		summarizeBy: none
+		sourceColumn: PrecioOriginal
+
+	column DescuentoPct
+		dataType: double
+		lineageTag: 4a0977ff-b8db-4247-a81d-f073e507fdff
+		summarizeBy: none
+		sourceColumn: DescuentoPct
+
+	column Moneda
+		dataType: string
+		lineageTag: 75c3124a-f582-407a-87df-471df7947172
+		summarizeBy: none
+		sourceColumn: Moneda
+
+	column Valoracion
+		dataType: double
+		lineageTag: 8dfe2f1e-6615-44f5-9d0d-01ca725a0fc3
+		summarizeBy: none
+		sourceColumn: Valoracion
+
+	column NumValoraciones
+		dataType: int64
+		lineageTag: 2a62e5ec-0ceb-465c-82f4-6904c2019cad
+		summarizeBy: none
+		sourceColumn: NumValoraciones
+
+	column Url
+		dataType: string
+		isHidden
+		lineageTag: 60fd7bdd-ed7e-4681-8fc5-538dd915081c
+		dataCategory: WebUrl
+		summarizeBy: none
+		sourceColumn: Url
+
+	partition FactPrecios = m
+		mode: import
+		queryGroup: '03 - Modelo - Hechos'
+		source =
+				let
+					Origen = stg_HistoricoPrecios,
+					// Se conservan las métricas de la captura y las claves de fecha y producto.
+					ColumnasSeleccionadas = Table.SelectColumns(
+						Origen,
+						{"fecha", "id_producto", "precio", "precio_original", "descuento_pct", "moneda", "valoracion", "num_valoraciones", "url"}
+					),
+					ColumnasRenombradas = Table.RenameColumns(
+						ColumnasSeleccionadas,
+						{
+							{"fecha", "Fecha"},
+							{"id_producto", "IdProducto"},
+							{"precio", "Precio"},
+							{"precio_original", "PrecioOriginal"},
+							{"descuento_pct", "DescuentoPct"},
+							{"moneda", "Moneda"},
+							{"valoracion", "Valoracion"},
+							{"num_valoraciones", "NumValoraciones"},
+							{"url", "Url"}
+						}
+					)
+				in
+					ColumnasRenombradas
+
+	annotation PBI_ResultType = Table
+
