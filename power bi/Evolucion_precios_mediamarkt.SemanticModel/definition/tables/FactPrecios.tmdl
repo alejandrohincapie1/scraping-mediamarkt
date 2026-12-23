@@ -12,19 +12,21 @@ table FactPrecios
 		annotation UnderlyingDateTimeDataType = Date
 
 	column IdProducto
-		dataType: string
+		dataType: int64
 		lineageTag: 4cc53c9b-65dd-4129-959c-620e33a7ddf0
 		summarizeBy: none
 		sourceColumn: IdProducto
 
 	column Precio
 		dataType: double
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
 		lineageTag: 556a7922-bc50-4fbf-8bf9-64e91cf53eea
 		summarizeBy: none
 		sourceColumn: Precio
 
 	column PrecioOriginal
 		dataType: double
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
 		lineageTag: 060cd2b9-3a17-474f-b5f4-be1e0d10e748
 		summarizeBy: none
 		sourceColumn: PrecioOriginal
@@ -34,6 +36,8 @@ table FactPrecios
 		lineageTag: 4a0977ff-b8db-4247-a81d-f073e507fdff
 		summarizeBy: none
 		sourceColumn: DescuentoPct
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	column Moneda
 		dataType: string
@@ -53,14 +57,6 @@ table FactPrecios
 		summarizeBy: none
 		sourceColumn: NumValoraciones
 
-	column Url
-		dataType: string
-		isHidden
-		lineageTag: 60fd7bdd-ed7e-4681-8fc5-538dd915081c
-		dataCategory: WebUrl
-		summarizeBy: none
-		sourceColumn: Url
-
 	partition FactPrecios = m
 		mode: import
 		queryGroup: '03 - Modelo - Hechos'
@@ -70,7 +66,7 @@ table FactPrecios
 					// Se conservan las métricas de la captura y las claves de fecha y producto.
 					ColumnasSeleccionadas = Table.SelectColumns(
 						Origen,
-						{"fecha", "id_producto", "precio", "precio_original", "descuento_pct", "moneda", "valoracion", "num_valoraciones", "url"}
+						{"fecha", "id_producto", "precio", "precio_original", "descuento_pct", "moneda", "valoracion", "num_valoraciones"}
 					),
 					ColumnasRenombradas = Table.RenameColumns(
 						ColumnasSeleccionadas,
@@ -82,8 +78,7 @@ table FactPrecios
 							{"descuento_pct", "DescuentoPct"},
 							{"moneda", "Moneda"},
 							{"valoracion", "Valoracion"},
-							{"num_valoraciones", "NumValoraciones"},
-							{"url", "Url"}
+							{"num_valoraciones", "NumValoraciones"}
 						}
 					)
 				in

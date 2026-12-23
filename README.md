@@ -1,3 +1,5 @@
+![Banner del proyecto de análisis de precios de móviles en MediaMarkt](assets/Imagen_banner_mediamarkt.jpeg)
+
 #  Scraping de precios de móviles en MediaMarkt
 
 Scraper que recoge **cada día** el precio de todos los smartphones de la

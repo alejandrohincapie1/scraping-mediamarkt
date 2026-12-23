@@ -21,13 +21,15 @@ Los nombres de los pasos de Power Query están en español y describen la operac
 
 `FactPrecios` contiene una fila por `Fecha` y `IdProducto`. `DimProducto` contiene una fila por `IdProducto`, utilizando los atributos de la última captura para representar el catálogo actual. `DimFecha` contiene todos los días entre la fecha mínima y máxima presentes en staging, sin huecos.
 
+`IdProducto` es la clave natural del origen y se almacena como entero de 64 bits en staging, dimensión y hechos. La revisión del CSV actual encontró 30.029 filas, todos los identificadores compuestos por dígitos, sin ceros iniciales y con valor máximo 192.007.340. Se configura como **No resumir**. No se añade clave subrogada porque hay un único origen y no se requiere mantener versiones históricas de los atributos del producto.
+
 Las relaciones activas son de uno a muchos, con filtro en una sola dirección: `DimFecha[Fecha]` y `DimProducto[IdProducto]` filtran `FactPrecios`. `ctl_DuplicadosFechaProducto` comprueba la unicidad de la combinación `fecha` + `id_producto` sin eliminar duplicados silenciosamente.
 
 `DescuentoPct` conserva la unidad del origen: puntos porcentuales (por ejemplo, `20.0` significa 20 %). Para mostrarlo como porcentaje DAX, las medidas deberán dividir el valor entre 100 antes de aplicar formato porcentual.
 
 ### Reglas de preparación
 
-- `id_producto` se trata como texto porque identifica al producto y no se usa para cálculos.
+- `id_producto` se convierte a entero de 64 bits porque el origen actual contiene identificadores numéricos sin ceros iniciales; se mantiene como clave, no como medida.
 - Las columnas numéricas se convierten con cultura `en-US`, acorde al formato decimal del CSV (`799.0`).
 - Se selecciona explícitamente el esquema esperado. Si el CSV pierde o renombra una columna, la actualización falla de forma visible en lugar de ocultar el cambio.
 - Se descartan únicamente filas sin `fecha` o `id_producto`; una valoración o precio original vacío puede ser válido.

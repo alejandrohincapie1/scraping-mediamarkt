@@ -3,7 +3,7 @@ table DimProducto
 	lineageTag: 2c37a67e-0bc6-4596-8e2c-9e8a3cfc9e58
 
 	column IdProducto
-		dataType: string
+		dataType: int64
 		isKey
 		lineageTag: 5abd384f-b42a-4086-b903-e465dde6ca97
 		summarizeBy: none

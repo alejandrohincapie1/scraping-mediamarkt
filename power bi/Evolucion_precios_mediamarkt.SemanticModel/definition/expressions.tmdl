@@ -31,11 +31,16 @@ expression stg_HistoricoPrecios =
 			},
 			// Si el scraper cambia el esquema, este paso falla de forma visible para facilitar el diagnóstico.
 			ColumnasSeleccionadas = Table.SelectColumns(EncabezadosPromovidos, ColumnasEsperadas),
-			TiposAsignados = Table.TransformColumnTypes(
+			// Se eliminan claves vacías antes de convertir el identificador a entero.
+			FilasConClaves = Table.SelectRows(
 				ColumnasSeleccionadas,
+				each [fecha] <> null and [fecha] <> "" and [id_producto] <> null and [id_producto] <> ""
+			),
+			TiposAsignados = Table.TransformColumnTypes(
+				FilasConClaves,
 				{
 					{"fecha", type date},
-					{"id_producto", type text},
+					{"id_producto", Int64.Type},
 					{"nombre", type text},
 					{"marca", type text},
 					{"almacenamiento", type text},
@@ -48,14 +53,9 @@ expression stg_HistoricoPrecios =
 					{"url", type text}
 				},
 				"en-US"
-			),
-			// Una observación necesita fecha e identificador; otros valores pueden estar vacíos.
-			FilasValidas = Table.SelectRows(
-				TiposAsignados,
-				each [fecha] <> null and [id_producto] <> null and Text.Trim([id_producto]) <> ""
 			)
 		in
-			FilasValidas
+			TiposAsignados
 	lineageTag: e5dd38c2-5e54-4304-b138-b7dd74f48be9
 	queryGroup: '02 - Preparación'
 
