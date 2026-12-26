@@ -25,7 +25,25 @@ Los nombres de los pasos de Power Query están en español y describen la operac
 
 Las relaciones activas son de uno a muchos, con filtro en una sola dirección: `DimFecha[Fecha]` y `DimProducto[IdProducto]` filtran `FactPrecios`. `ctl_DuplicadosFechaProducto` comprueba la unicidad de la combinación `fecha` + `id_producto` sin eliminar duplicados silenciosamente.
 
-`DescuentoPct` conserva la unidad del origen: puntos porcentuales (por ejemplo, `20.0` significa 20 %). Para mostrarlo como porcentaje DAX, las medidas deberán dividir el valor entre 100 antes de aplicar formato porcentual.
+`DescuentoPct` conserva la unidad del origen: puntos porcentuales (por ejemplo, `20.0` significa 20 %). La medida `Descuento medio %` divide el promedio entre 100 antes de aplicar formato porcentual.
+
+## Medidas DAX iniciales
+
+Las medidas están centralizadas en la tabla `Medidas` y agrupadas en carpetas de visualización:
+
+Las expresiones DAX siguen el estilo de [DAX Formatter de SQLBI](https://www.daxformatter.com/): espacio antes de paréntesis, argumentos multilínea cuando una función recibe varios argumentos e indentación consistente. En TMDL, la declaración de cada medida conserva `=` como exige la sintaxis del modelo; el formato SQLBI se aplica a la expresión DAX.
+
+| Medida | Definición y formato |
+|---|---|
+| `Precio medio` | Media aritmética de `Precio`; moneda EUR con dos decimales. |
+| `Precio mínimo` | Precio menor dentro de los filtros actuales; moneda EUR con dos decimales. No representa necesariamente el precio vigente. |
+| `Precio mediano` | Mediana de `Precio`; moneda EUR con dos decimales. |
+| `Descuento medio %` | Promedio de `DescuentoPct` dividido entre 100; porcentaje con un decimal. |
+| `Productos observados` | Conteo distinto de `IdProducto`; entero. |
+| `Capturas de producto` | Filas de `FactPrecios` dentro del contexto actual; entero. |
+| `Última fecha de captura` | Fecha máxima de `FactPrecios[Fecha]` en el contexto actual; fecha corta. |
+
+Todas las medidas responden al contexto de filtros del informe. `Productos observados` cuenta identificadores distintos dentro de ese contexto; al filtrar varios días, un mismo producto cuenta una sola vez.
 
 ### Reglas de preparación
 

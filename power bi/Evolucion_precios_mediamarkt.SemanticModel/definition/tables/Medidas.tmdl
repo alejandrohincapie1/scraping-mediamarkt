@@ -1,0 +1,63 @@
+/// Medidas DAX del informe. El campo auxiliar oculto permite agrupar aquí las medidas.
+table Medidas
+	lineageTag: 7c2c20e8-2a17-44ef-bed1-79ef15fa6439
+
+	/// Promedio del precio de las observaciones incluidas en el contexto de filtros actual.
+	measure 'Precio medio' = AVERAGE ( FactPrecios[Precio] )
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Precios
+		lineageTag: 56ca7f81-0a08-478b-afc5-8dd904b3b901
+
+	/// Menor precio observado dentro del contexto de filtros actual; no implica que sea el precio vigente.
+	measure 'Precio mínimo' = MIN ( FactPrecios[Precio] )
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Precios
+		lineageTag: 6173f510-9427-4ee5-91de-e0a4f00eb6e8
+
+	/// Mediana del precio; reduce la influencia de valores extremos frente al promedio.
+	measure 'Precio mediano' = MEDIAN ( FactPrecios[Precio] )
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Precios
+		lineageTag: c6f6e47b-0fb7-4bc2-ab36-8a8c7c411613
+
+	/// Descuento medio convertido de puntos porcentuales del origen a una fracción para formato porcentual.
+	measure 'Descuento medio %' =
+			
+			DIVIDE (
+			    AVERAGE ( FactPrecios[DescuentoPct] ),
+			    100
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Precios
+		lineageTag: fe7e2734-68dd-4d5b-aed5-bef54a38457c
+
+	/// Número de productos distintos presentes en la selección actual.
+	measure 'Productos observados' = DISTINCTCOUNT ( FactPrecios[IdProducto] )
+		formatString: #,0
+		displayFolder: Cobertura
+		lineageTag: ceef4b64-2833-4c1b-ab09-1ec063736cf3
+
+	/// Número de filas de producto y fecha en la selección actual.
+	measure 'Capturas de producto' = COUNTROWS ( FactPrecios )
+		formatString: #,0
+		displayFolder: Cobertura
+		lineageTag: 1eda8679-50df-4b14-b970-726f9214955c
+
+	/// Fecha más reciente presente en FactPrecios dentro del contexto actual.
+	measure 'Última fecha de captura' = MAX ( FactPrecios[Fecha] )
+		formatString: Short Date
+		displayFolder: Actualización
+		lineageTag: 67a005cb-6dd5-48c4-8274-bc72abf90787
+
+	column CampoAuxiliar
+		dataType: int64
+		isHidden
+		lineageTag: d0c8bd59-c821-467f-b406-889afbf938f3
+		summarizeBy: none
+		sourceColumn: CampoAuxiliar
+
+	partition Medidas = m
+		mode: import
+		queryGroup: '03 - Modelo - Medidas'
+		source = #table(type table [CampoAuxiliar = Int64.Type], {})
+

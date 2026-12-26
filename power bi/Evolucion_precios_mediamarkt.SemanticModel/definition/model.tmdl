@@ -29,17 +29,22 @@ queryGroup '03 - Modelo - Hechos'
 
 queryGroup '99 - Control'
 
+	annotation PBI_QueryGroupOrder = 6
+
+queryGroup '03 - Modelo - Medidas'
+
 	annotation PBI_QueryGroupOrder = 5
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["DimFecha","DimProducto","FactPrecios","pRutaHistorico","src_HistoricoCSV","stg_HistoricoPrecios","ctl_DuplicadosFechaProducto"]
+annotation PBI_QueryOrder = ["DimFecha","DimProducto","FactPrecios","Medidas","pRutaHistorico","src_HistoricoCSV","stg_HistoricoPrecios","ctl_DuplicadosFechaProducto"]
 
 ref table DimFecha
 ref table DimProducto
 ref table FactPrecios
+ref table Medidas
 
 ref cultureInfo es-ES
 
