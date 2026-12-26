@@ -1,4 +1,4 @@
-![Banner del proyecto de análisis de precios de móviles en MediaMarkt](assets/Imagen_banner_mediamarkt.jpeg)
+![Banner del proyecto de análisis de precios de móviles en MediaMarkt](assets/Imagen_banner.jpeg)
 
 #  Scraping de precios de móviles en MediaMarkt
 
