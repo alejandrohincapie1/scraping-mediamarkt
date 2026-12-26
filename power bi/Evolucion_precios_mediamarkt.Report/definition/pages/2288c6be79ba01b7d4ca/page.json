@@ -1,8 +1,58 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-  "name": "2288c6be79ba01b7d4ca",
-  "displayName": "Página 1",
-  "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+    "name":  "2288c6be79ba01b7d4ca",
+    "displayName":  "Evolución de precios",
+    "displayOption":  "FitToPage",
+    "height":  1080,
+    "width":  1920,
+    "objects":  {
+                    "background":  [
+                                       {
+                                           "properties":  {
+                                                              "transparency":  {
+                                                                                   "expr":  {
+                                                                                                "Literal":  {
+                                                                                                                "Value":  "0D"
+                                                                                                            }
+                                                                                            }
+                                                                               },
+                                                              "color":  {
+                                                                            "solid":  {
+                                                                                          "color":  {
+                                                                                                        "expr":  {
+                                                                                                                     "Literal":  {
+                                                                                                                                     "Value":  "\u0027#17191C\u0027"
+                                                                                                                                 }
+                                                                                                                 }
+                                                                                                    }
+                                                                                      }
+                                                                        }
+                                                          }
+                                       }
+                                   ],
+                    "outspace":  [
+                                     {
+                                         "properties":  {
+                                                            "transparency":  {
+                                                                                 "expr":  {
+                                                                                              "Literal":  {
+                                                                                                              "Value":  "0D"
+                                                                                                          }
+                                                                                          }
+                                                                             },
+                                                            "color":  {
+                                                                          "solid":  {
+                                                                                        "color":  {
+                                                                                                      "expr":  {
+                                                                                                                   "Literal":  {
+                                                                                                                                   "Value":  "\u0027#101113\u0027"
+                                                                                                                               }
+                                                                                                               }
+                                                                                                  }
+                                                                                    }
+                                                                      }
+                                                        }
+                                     }
+                                 ]
+                }
 }

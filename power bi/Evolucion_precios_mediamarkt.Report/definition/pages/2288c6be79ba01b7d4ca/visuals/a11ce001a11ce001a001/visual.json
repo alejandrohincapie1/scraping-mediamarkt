@@ -1,0 +1,33 @@
+{
+    "position":  {
+                     "width":  176,
+                     "y":  38,
+                     "z":  1000,
+                     "x":  56,
+                     "tabOrder":  0,
+                     "height":  76
+                 },
+    "name":  "a11ce001a11ce001a001",
+    "visual":  {
+                   "drillFilterOtherVisuals":  true,
+                   "objects":  {
+                                   "general":  [
+                                                   {
+                                                       "properties":  {
+                                                                          "imageUrl":  {
+                                                                                           "expr":  {
+                                                                                                        "ResourcePackageItem":  {
+                                                                                                                                    "ItemName":  "MediaMarkt_Logo_2024-s640-20261226.png",
+                                                                                                                                    "PackageType":  1,
+                                                                                                                                    "PackageName":  "RegisteredResources"
+                                                                                                                                }
+                                                                                                    }
+                                                                                       }
+                                                                      }
+                                                   }
+                                               ]
+                               },
+                   "visualType":  "image"
+               },
+    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json"
+}

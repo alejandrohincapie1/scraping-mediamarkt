@@ -37,6 +37,17 @@
           "type": "BaseTheme"
         }
       ]
+    },
+      {
+        "name": "RegisteredResources",
+        "type": "RegisteredResources",
+        "items": [
+          {
+            "name": "MediaMarkt_Logo_2024-s640-20261226.png",
+            "path": "MediaMarkt_Logo_2024-s640-20261226.png",
+            "type": "Image"
+          }
+        ]
     }
   ],
   "settings": {
