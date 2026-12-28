@@ -1,14 +1,23 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
-      "name": "Fluent2-CY26SU11",
+      "name": "Fluent2-CY26SU08",
       "reportVersionAtImport": {
-        "visual": "2.15.0",
+        "visual": "2.12.0",
         "report": "3.4.0",
         "page": "2.3.1"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "BackplateTheme.json",
+      "reportVersionAtImport": {
+        "visual": "2.12.0",
+        "report": "3.4.0",
+        "page": "2.3.1"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -24,6 +33,19 @@
           }
         }
       }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "expanded": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          }
+        }
+      }
     ]
   },
   "resourcePackages": [
@@ -32,22 +54,52 @@
       "type": "SharedResources",
       "items": [
         {
-          "name": "Fluent2-CY26SU11",
-          "path": "BaseThemes/Fluent2-CY26SU11.json",
+          "name": "Fluent2-CY26SU08",
+          "path": "BaseThemes/Fluent2-CY26SU08.json",
           "type": "BaseTheme"
         }
       ]
     },
-      {
-        "name": "RegisteredResources",
-        "type": "RegisteredResources",
-        "items": [
-          {
-            "name": "MediaMarkt_Logo_2024-s640-20261226.png",
-            "path": "MediaMarkt_Logo_2024-s640-20261226.png",
-            "type": "Image"
-          }
-        ]
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "BackplateTheme.json",
+          "path": "BackplateTheme.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "bg-00-main-menu.png",
+          "path": "bg-00-main-menu.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-01-evolucion-precios.png",
+          "path": "bg-01-evolucion-precios.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-02-variacion-producto.png",
+          "path": "bg-02-variacion-producto.png",
+          "type": "Image"
+        },
+        {
+          "name": "bg-03-campanas-estacionalidad.png",
+          "path": "bg-03-campanas-estacionalidad.png",
+          "type": "Image"
+        },
+        {
+          "name": "MediaMarkt_Logo_2024-s640-20261226.png",
+          "path": "MediaMarkt_Logo_2024-s640-20261226.png",
+          "type": "Image"
+        },
+        {
+          "name": "MediaMarkt_Logo_2024-s6400943678623859383.png",
+          "path": "MediaMarkt_Logo_2024-s6400943678623859383.png",
+          "type": "Image"
+        }
+      ]
     }
   ],
   "settings": {

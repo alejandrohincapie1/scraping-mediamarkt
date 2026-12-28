@@ -1,33 +1,33 @@
 {
-    "position":  {
-                     "width":  176,
-                     "y":  38,
-                     "z":  1000,
-                     "x":  56,
-                     "tabOrder":  0,
-                     "height":  76
-                 },
-    "name":  "a11ce001a11ce001a001",
-    "visual":  {
-                   "drillFilterOtherVisuals":  true,
-                   "objects":  {
-                                   "general":  [
-                                                   {
-                                                       "properties":  {
-                                                                          "imageUrl":  {
-                                                                                           "expr":  {
-                                                                                                        "ResourcePackageItem":  {
-                                                                                                                                    "ItemName":  "MediaMarkt_Logo_2024-s640-20261226.png",
-                                                                                                                                    "PackageType":  1,
-                                                                                                                                    "PackageName":  "RegisteredResources"
-                                                                                                                                }
-                                                                                                    }
-                                                                                       }
-                                                                      }
-                                                   }
-                                               ]
-                               },
-                   "visualType":  "image"
-               },
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json"
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a11ce001a11ce001a001",
+  "position": {
+    "x": 1660,
+    "y": 30,
+    "z": 0,
+    "height": 74,
+    "width": 200,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "ResourcePackageItem": {
+                  "PackageName": "RegisteredResources",
+                  "PackageType": 1,
+                  "ItemName": "MediaMarkt_Logo_2024-s640-20261226.png"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
 }

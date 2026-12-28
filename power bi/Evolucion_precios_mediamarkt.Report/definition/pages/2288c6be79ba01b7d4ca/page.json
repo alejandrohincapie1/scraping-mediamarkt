@@ -1,58 +1,147 @@
 {
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-    "name":  "2288c6be79ba01b7d4ca",
-    "displayName":  "Evolución de precios",
-    "displayOption":  "FitToPage",
-    "height":  1080,
-    "width":  1920,
-    "objects":  {
-                    "background":  [
-                                       {
-                                           "properties":  {
-                                                              "transparency":  {
-                                                                                   "expr":  {
-                                                                                                "Literal":  {
-                                                                                                                "Value":  "0D"
-                                                                                                            }
-                                                                                            }
-                                                                               },
-                                                              "color":  {
-                                                                            "solid":  {
-                                                                                          "color":  {
-                                                                                                        "expr":  {
-                                                                                                                     "Literal":  {
-                                                                                                                                     "Value":  "\u0027#17191C\u0027"
-                                                                                                                                 }
-                                                                                                                 }
-                                                                                                    }
-                                                                                      }
-                                                                        }
-                                                          }
-                                       }
-                                   ],
-                    "outspace":  [
-                                     {
-                                         "properties":  {
-                                                            "transparency":  {
-                                                                                 "expr":  {
-                                                                                              "Literal":  {
-                                                                                                              "Value":  "0D"
-                                                                                                          }
-                                                                                          }
-                                                                             },
-                                                            "color":  {
-                                                                          "solid":  {
-                                                                                        "color":  {
-                                                                                                      "expr":  {
-                                                                                                                   "Literal":  {
-                                                                                                                                   "Value":  "\u0027#101113\u0027"
-                                                                                                                               }
-                                                                                                               }
-                                                                                                  }
-                                                                                    }
-                                                                      }
-                                                        }
-                                     }
-                                 ]
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "2288c6be79ba01b7d4ca",
+  "displayName": "Evolución de precios",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'bg-01-evolucion-precios.png'"
+                  }
                 }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "bg-01-evolucion-precios.png"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Fit'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspace": [
+      {
+        "properties": {
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          },
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "outspacePane": [
+      {
+        "properties": {
+          "width": {
+            "expr": {
+              "Literal": {
+                "Value": "180L"
+              }
+            }
+          },
+          "backgroundColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 0,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "border": {
+            "expr": {
+              "Literal": {
+                "Value": "false"
+              }
+            }
+          },
+          "foregroundColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 1,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ],
+    "filterCard": [
+      {
+        "properties": {
+          "foregroundColor": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "ThemeDataColor": {
+                    "ColorId": 1,
+                    "Percent": 0
+                  }
+                }
+              }
+            }
+          },
+          "border": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
+              }
+            }
+          }
+        },
+        "selector": {
+          "id": "Available"
+        }
+      }
+    ]
+  }
 }

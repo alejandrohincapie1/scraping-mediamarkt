@@ -1,168 +1,169 @@
 {
-    "position":  {
-                     "width":  612,
-                     "y":  340,
-                     "z":  6000,
-                     "x":  1252,
-                     "tabOrder":  5,
-                     "height":  684
-                 },
-    "name":  "a11ce001a11ce001a006",
-    "visual":  {
-                   "query":  {
-                                 "queryState":  {
-                                                    "Category":  {
-                                                                     "projections":  [
-                                                                                         {
-                                                                                             "field":  {
-                                                                                                           "Column":  {
-                                                                                                                          "Expression":  {
-                                                                                                                                             "SourceRef":  {
-                                                                                                                                                               "Entity":  "DimFecha"
-                                                                                                                                                           }
-                                                                                                                                         },
-                                                                                                                          "Property":  "DiaSemana"
-                                                                                                                      }
-                                                                                                       },
-                                                                                             "nativeQueryRef":  "DiaSemana",
-                                                                                             "queryRef":  "DimFecha.DiaSemana"
-                                                                                         }
-                                                                                     ]
-                                                                 },
-                                                    "Y":  {
-                                                              "projections":  [
-                                                                                  {
-                                                                                      "field":  {
-                                                                                                    "Measure":  {
-                                                                                                                    "Expression":  {
-                                                                                                                                       "SourceRef":  {
-                                                                                                                                                         "Entity":  "Medidas"
-                                                                                                                                                     }
-                                                                                                                                   },
-                                                                                                                    "Property":  "Precio medio"
-                                                                                                                }
-                                                                                                },
-                                                                                      "nativeQueryRef":  "Precio medio",
-                                                                                      "queryRef":  "Medidas.Precio medio"
-                                                                                  }
-                                                                              ]
-                                                          }
-                                                }
-                             },
-                   "objects":  {
-                                   "valueAxis":  [
-                                                     {
-                                                         "properties":  {
-                                                                            "labelColor":  {
-                                                                                               "solid":  {
-                                                                                                             "color":  {
-                                                                                                                           "expr":  {
-                                                                                                                                        "Literal":  {
-                                                                                                                                                        "Value":  "\u0027#D3D7DC\u0027"
-                                                                                                                                                    }
-                                                                                                                                    }
-                                                                                                                       }
-                                                                                                         }
-                                                                                           },
-                                                                            "gridlineColor":  {
-                                                                                                  "solid":  {
-                                                                                                                "color":  {
-                                                                                                                              "expr":  {
-                                                                                                                                           "Literal":  {
-                                                                                                                                                           "Value":  "\u0027#454A50\u0027"
-                                                                                                                                                       }
-                                                                                                                                       }
-                                                                                                                          }
-                                                                                                            }
-                                                                                              }
-                                                                        }
-                                                     }
-                                                 ],
-                                   "categoryAxis":  [
-                                                        {
-                                                            "properties":  {
-                                                                               "labelColor":  {
-                                                                                                  "solid":  {
-                                                                                                                "color":  {
-                                                                                                                              "expr":  {
-                                                                                                                                           "Literal":  {
-                                                                                                                                                           "Value":  "\u0027#D3D7DC\u0027"
-                                                                                                                                                       }
-                                                                                                                                       }
-                                                                                                                          }
-                                                                                                            }
-                                                                                              }
-                                                                           }
-                                                        }
-                                                    ],
-                                   "dataPoint":  [
-                                                     {
-                                                         "selector":  {
-                                                                          "metadata":  "Medidas.Precio medio"
-                                                                      },
-                                                         "properties":  {
-                                                                            "fill":  {
-                                                                                         "solid":  {
-                                                                                                       "color":  {
-                                                                                                                     "expr":  {
-                                                                                                                                  "Literal":  {
-                                                                                                                                                  "Value":  "\u0027#E30613\u0027"
-                                                                                                                                              }
-                                                                                                                              }
-                                                                                                                 }
-                                                                                                   }
-                                                                                     }
-                                                                        }
-                                                     }
-                                                 ]
-                               },
-                   "visualContainerObjects":  {
-                                                  "background":  [
-                                                                     {
-                                                                         "properties":  {
-                                                                                            "color":  {
-                                                                                                          "solid":  {
-                                                                                                                        "color":  {
-                                                                                                                                      "expr":  {
-                                                                                                                                                   "Literal":  {
-                                                                                                                                                                   "Value":  "\u0027#22262A\u0027"
-                                                                                                                                                               }
-                                                                                                                                               }
-                                                                                                                                  }
-                                                                                                                    }
-                                                                                                      },
-                                                                                            "transparency":  {
-                                                                                                                 "expr":  {
-                                                                                                                              "Literal":  {
-                                                                                                                                              "Value":  "0D"
-                                                                                                                                          }
-                                                                                                                          }
-                                                                                                             },
-                                                                                            "show":  {
-                                                                                                         "expr":  {
-                                                                                                                      "Literal":  {
-                                                                                                                                      "Value":  "true"
-                                                                                                                                  }
-                                                                                                                  }
-                                                                                                     }
-                                                                                        }
-                                                                     }
-                                                                 ],
-                                                  "border":  [
-                                                                 {
-                                                                     "properties":  {
-                                                                                        "show":  {
-                                                                                                     "expr":  {
-                                                                                                                  "Literal":  {
-                                                                                                                                  "Value":  "false"
-                                                                                                                              }
-                                                                                                              }
-                                                                                                 }
-                                                                                    }
-                                                                 }
-                                                             ]
-                                              },
-                   "visualType":  "barChart"
-               },
-    "$schema":  "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.9.0/schema.json"
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "a11ce001a11ce001a006",
+  "position": {
+    "x": 1260,
+    "y": 400,
+    "z": 6000,
+    "height": 624,
+    "width": 600,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "barChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimFecha"
+                    }
+                  },
+                  "Property": "DiaSemana"
+                }
+              },
+              "queryRef": "DimFecha.DiaSemana",
+              "nativeQueryRef": "DiaSemana",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Medidas"
+                    }
+                  },
+                  "Property": "Precio medio"
+                }
+              },
+              "queryRef": "Medidas.Precio medio",
+              "nativeQueryRef": "Precio medio"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "valueAxis": [
+        {
+          "properties": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D3D7DC'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#454A50'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#D3D7DC'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E30613'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Medidas.Precio medio"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#22262A'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
 }

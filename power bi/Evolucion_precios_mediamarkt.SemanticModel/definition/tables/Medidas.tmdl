@@ -49,6 +49,60 @@ table Medidas
 		displayFolder: Actualización
 		lineageTag: 67a005cb-6dd5-48c4-8274-bc72abf90787
 
+	/// Primer precio observado del producto dentro del periodo seleccionado.
+	measure 'Precio inicial del periodo' =
+			VAR FechasConPrecio =
+				FILTER (
+					ALLSELECTED ( DimFecha[Fecha] ),
+					NOT ISBLANK ( CALCULATE ( [Precio medio] ) )
+				)
+			VAR PrimeraFecha =
+				MINX ( FechasConPrecio, DimFecha[Fecha] )
+			RETURN
+				CALCULATE (
+					[Precio medio],
+					REMOVEFILTERS ( DimFecha ),
+					DimFecha[Fecha] = PrimeraFecha
+				)
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Variación
+		lineageTag: 9240dcd2-6af3-4f3e-b8a4-c0d3112cf20e
+
+	/// Último precio observado del producto dentro del periodo seleccionado.
+	measure 'Precio final del periodo' =
+			VAR FechasConPrecio =
+				FILTER (
+					ALLSELECTED ( DimFecha[Fecha] ),
+					NOT ISBLANK ( CALCULATE ( [Precio medio] ) )
+				)
+			VAR UltimaFecha =
+				MAXX ( FechasConPrecio, DimFecha[Fecha] )
+			RETURN
+				CALCULATE (
+					[Precio medio],
+					REMOVEFILTERS ( DimFecha ),
+					DimFecha[Fecha] = UltimaFecha
+				)
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Variación
+		lineageTag: 9240dcd2-6af3-4f3e-b8a4-c0d3112cf20f
+
+	/// Diferencia monetaria entre el primer y el último precio observado en el periodo.
+	measure 'Variación de precio €' = [Precio final del periodo] - [Precio inicial del periodo]
+		formatString: #,0.00\ "€";-#,0.00\ "€";#,0.00\ "€"
+		displayFolder: Variación
+		lineageTag: 9240dcd2-6af3-4f3e-b8a4-c0d3112cf210
+
+	/// Cambio porcentual del precio entre la primera y la última observación del periodo.
+	measure 'Variación de precio %' =
+			DIVIDE (
+				[Variación de precio €],
+				[Precio inicial del periodo]
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Variación
+		lineageTag: 9240dcd2-6af3-4f3e-b8a4-c0d3112cf211
+
 	column CampoAuxiliar
 		dataType: int64
 		isHidden

@@ -67,6 +67,13 @@ table DimFecha
 		sourceColumn: DiaSemana
 		sortByColumn: DiaSemanaNumero
 
+	/// Black Friday cubre la semana de lunes a domingo del último viernes de noviembre; Navidad cubre del 1 al 24 de diciembre.
+	column PeriodoEspecial
+		dataType: string
+		lineageTag: b9d81724-51ac-42f3-aa77-0d1048e6eaba
+		summarizeBy: none
+		sourceColumn: PeriodoEspecial
+
 	partition DimFecha = m
 		mode: import
 		queryGroup: '03 - Modelo - Dimensiones'
@@ -93,9 +100,25 @@ table DimFecha
 								AnioMesOrdenAgregado = Table.AddColumn(MesAgregado, "AnioMesOrden", each Date.Year([Fecha]) * 100 + Date.Month([Fecha]), Int64.Type),
 								AnioMesAgregado = Table.AddColumn(AnioMesOrdenAgregado, "AnioMes", each Date.ToText([Fecha], "yyyy-MM", "es-ES"), type text),
 								DiaSemanaNumeroAgregado = Table.AddColumn(AnioMesAgregado, "DiaSemanaNumero", each Date.DayOfWeek([Fecha], Day.Monday) + 1, Int64.Type),
-								DiaSemanaAgregado = Table.AddColumn(DiaSemanaNumeroAgregado, "DiaSemana", each Date.DayOfWeekName([Fecha], "es-ES"), type text)
+								DiaSemanaAgregado = Table.AddColumn(DiaSemanaNumeroAgregado, "DiaSemana", each Date.DayOfWeekName([Fecha], "es-ES"), type text),
+								PeriodoEspecialAgregado = Table.AddColumn(
+									DiaSemanaAgregado,
+									"PeriodoEspecial",
+									each
+										let
+											AnioFecha = Date.Year([Fecha]),
+											FinNoviembre = #date(AnioFecha, 11, 30),
+											ViernesNegro = Date.AddDays(FinNoviembre, -Date.DayOfWeek(FinNoviembre, Day.Friday)),
+											InicioSemana = Date.StartOfWeek(ViernesNegro, Day.Monday),
+											FinSemana = Date.EndOfWeek(ViernesNegro, Day.Monday)
+										in
+											if [Fecha] >= InicioSemana and [Fecha] <= FinSemana then "Black Friday"
+											else if Date.Month([Fecha]) = 12 and Date.Day([Fecha]) <= 24 then "Navidad"
+											else "Resto del periodo",
+									type text
+								)
 							in
-							DiaSemanaAgregado
+								PeriodoEspecialAgregado
 				in
 					Resultado
 
