@@ -4,10 +4,10 @@
   "position": {
     "x": 140,
     "y": 152,
-    "z": 4000,
+    "z": 3000,
     "height": 148,
-    "width": 1720,
-    "tabOrder": 3000
+    "width": 406,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -28,48 +28,6 @@
               },
               "queryRef": "Medidas.Precio medio",
               "nativeQueryRef": "Precio medio"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Precio mediano"
-                }
-              },
-              "queryRef": "Medidas.Precio mediano",
-              "nativeQueryRef": "Precio mediano"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Productos observados"
-                }
-              },
-              "queryRef": "Medidas.Productos observados",
-              "nativeQueryRef": "Productos observados"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Medidas"
-                    }
-                  },
-                  "Property": "Última fecha de captura"
-                }
-              },
-              "queryRef": "Medidas.Última fecha de captura",
-              "nativeQueryRef": "Última fecha de captura"
             }
           ]
         }
@@ -140,7 +98,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#22262A'"
+                      "Value": "'#34282f'"
                     }
                   }
                 }
