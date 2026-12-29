@@ -19,19 +19,19 @@ queryGroup '02 - Preparación'
 
 	annotation PBI_QueryGroupOrder = 2
 
-queryGroup '03 - Modelo - Dimensiones'
-
-	annotation PBI_QueryGroupOrder = 3
-
-queryGroup '03 - Modelo - Hechos'
-
-	annotation PBI_QueryGroupOrder = 4
-
 queryGroup '99 - Control'
 
 	annotation PBI_QueryGroupOrder = 6
 
-queryGroup '03 - Modelo - Medidas'
+queryGroup '03 - Modelo'
+
+	annotation PBI_QueryGroupOrder = 3
+
+queryGroup '03 - Modelo\Dimensiones'
+
+	annotation PBI_QueryGroupOrder = 4
+
+queryGroup '03 - Modelo\Hechos'
 
 	annotation PBI_QueryGroupOrder = 5
 
@@ -39,7 +39,7 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode"]
 
-annotation PBI_QueryOrder = ["DimFecha","DimProducto","FactPrecios","Medidas","pRutaHistorico","src_HistoricoCSV","stg_HistoricoPrecios","ctl_DuplicadosFechaProducto"]
+annotation PBI_QueryOrder = ["DimFecha","DimProducto","FactPrecios","Medidas","pRutaHistorico","src_HistoricoCSV","stg_HistoricoPrecios","ctl_DuplicadosFechaProducto","ctl_FilasSinPrecio"]
 
 ref table DimFecha
 ref table DimProducto

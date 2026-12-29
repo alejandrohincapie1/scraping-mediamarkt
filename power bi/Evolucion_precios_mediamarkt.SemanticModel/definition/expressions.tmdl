@@ -74,3 +74,13 @@ expression ctl_DuplicadosFechaProducto =
 	lineageTag: 4827bc01-fc9e-403d-bfc3-fcfa18e0ba74
 	queryGroup: '99 - Control'
 
+/// Conserva para revisión las filas de origen cuyo precio no se pudo obtener.
+expression ctl_FilasSinPrecio =
+		let
+			Origen = stg_HistoricoPrecios,
+			FilasSinPrecio = Table.SelectRows(Origen, each [precio] = null)
+		in
+			FilasSinPrecio
+	lineageTag: 6ea5f69e-3c7f-4e16-bc12-a5180bdcfe4a
+	queryGroup: '99 - Control'
+

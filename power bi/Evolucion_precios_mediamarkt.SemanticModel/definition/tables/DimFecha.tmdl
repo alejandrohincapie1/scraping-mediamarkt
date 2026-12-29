@@ -76,7 +76,7 @@ table DimFecha
 
 	partition DimFecha = m
 		mode: import
-		queryGroup: '03 - Modelo - Dimensiones'
+		queryGroup: '03 - Modelo\Dimensiones'
 		source =
 				let
 					// El calendario se deriva de las fechas válidas de la staging.

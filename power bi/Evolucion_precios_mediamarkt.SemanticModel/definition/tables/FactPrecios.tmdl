@@ -59,13 +59,15 @@ table FactPrecios
 
 	partition FactPrecios = m
 		mode: import
-		queryGroup: '03 - Modelo - Hechos'
+		queryGroup: '03 - Modelo\Hechos'
 		source =
 				let
 					Origen = stg_HistoricoPrecios,
+					// El hecho de precios solo conserva observaciones con un precio utilizable.
+					FilasConPrecio = Table.SelectRows(Origen, each [precio] <> null),
 					// Se conservan las métricas de la captura y las claves de fecha y producto.
 					ColumnasSeleccionadas = Table.SelectColumns(
-						Origen,
+						FilasConPrecio,
 						{"fecha", "id_producto", "precio", "precio_original", "descuento_pct", "moneda", "valoracion", "num_valoraciones"}
 					),
 					ColumnasRenombradas = Table.RenameColumns(

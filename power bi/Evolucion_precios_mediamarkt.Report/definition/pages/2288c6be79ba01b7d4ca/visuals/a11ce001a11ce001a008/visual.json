@@ -21,13 +21,12 @@
                   {
                     "value": "Precio medio por día de la semana",
                     "textStyle": {
-                      "color": "#FFFFFF",
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "17px"
+                      "fontSize": "17px",
+                      "color": "#ffffff"
                     }
                   }
-                ],
-                "horizontalTextAlignment": "left"
+                ]
               }
             ]
           }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "a11ce001a11ce001a005",
   "position": {
-    "x": 140,
-    "y": 400,
+    "x": 139.46268656716418,
+    "y": 729.79104477611941,
     "z": 8000,
-    "height": 624,
-    "width": 1090,
+    "height": 294.20895522388059,
+    "width": 1079.4029850746269,
     "tabOrder": 8000
   },
   "visual": {
@@ -403,5 +403,51 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "3fcbb532a9c3964b4529",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimFecha"
+              }
+            },
+            "Property": "Fecha"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "aea664db5d1eb36aa053",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Precio medio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "d40afd60a6b2a6a053a1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Precio mediano"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

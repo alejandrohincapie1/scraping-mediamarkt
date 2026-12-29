@@ -112,6 +112,5 @@ table Medidas
 
 	partition Medidas = m
 		mode: import
-		queryGroup: '03 - Modelo - Medidas'
 		source = #table(type table [CampoAuxiliar = Int64.Type], {})
 

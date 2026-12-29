@@ -36,7 +36,7 @@ table DimProducto
 
 	partition DimProducto = m
 		mode: import
-		queryGroup: '03 - Modelo - Dimensiones'
+		queryGroup: '03 - Modelo\Dimensiones'
 		source =
 				let
 					Origen = stg_HistoricoPrecios,
